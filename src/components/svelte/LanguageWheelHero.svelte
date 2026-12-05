@@ -119,7 +119,7 @@
       role="option"
       aria-selected="false"
       onclick={() => step(-1)}
-      class="wheel-item wheel-item--adjacent flex h-10 w-full cursor-pointer items-center justify-center border-0 bg-transparent px-2 text-[19px] font-medium tracking-tight text-[#1A1714] opacity-40 blur-[2.5px] transition-all duration-300 hover:opacity-65 hover:blur-[1.5px] focus-visible:opacity-80 focus-visible:blur-none sm:h-11 sm:text-[28px]"
+      class="wheel-item wheel-item--adjacent flex h-10 w-full cursor-pointer items-center justify-center border-0 bg-transparent px-2 text-[clamp(0.95rem,2.4vw,1.5rem)] font-medium tracking-tight text-[#1A1714] opacity-40 blur-[2.5px] transition-all duration-300 hover:opacity-65 hover:blur-[1.5px] focus-visible:opacity-80 focus-visible:blur-none sm:h-11"
     >
       <span class="truncate">{LANGUAGE_META[prevLang].heroHook}</span>
     </button>
@@ -131,9 +131,9 @@
         role="option"
         aria-selected="true"
         data-dir={direction}
-        class="wheel-item--active flex h-12 w-full items-center justify-center px-2 text-[clamp(1.75rem,5vw,3rem)] leading-tight font-semibold tracking-tight text-[#1A1714] sm:h-16"
+        class="wheel-item--active flex min-h-12 w-full items-center justify-center px-2 text-[clamp(1.25rem,3.8vw,2.6rem)] leading-tight font-semibold tracking-tight text-[#1A1714] sm:min-h-16"
       >
-        <span class="whitespace-nowrap">{LANGUAGE_META[activeLang].heroHook}</span>
+        <span class="text-balance">{LANGUAGE_META[activeLang].heroHook}</span>
       </div>
     {/key}
 
@@ -144,7 +144,7 @@
       role="option"
       aria-selected="false"
       onclick={() => step(1)}
-      class="wheel-item wheel-item--adjacent flex h-10 w-full cursor-pointer items-center justify-center border-0 bg-transparent px-2 text-[19px] font-medium tracking-tight text-[#1A1714] opacity-40 blur-[2.5px] transition-all duration-300 hover:opacity-65 hover:blur-[1.5px] focus-visible:opacity-80 focus-visible:blur-none sm:h-11 sm:text-[28px]"
+      class="wheel-item wheel-item--adjacent flex h-10 w-full cursor-pointer items-center justify-center border-0 bg-transparent px-2 text-[clamp(0.95rem,2.4vw,1.5rem)] font-medium tracking-tight text-[#1A1714] opacity-40 blur-[2.5px] transition-all duration-300 hover:opacity-65 hover:blur-[1.5px] focus-visible:opacity-80 focus-visible:blur-none sm:h-11"
     >
       <span class="truncate">{LANGUAGE_META[nextLang].heroHook}</span>
     </button>

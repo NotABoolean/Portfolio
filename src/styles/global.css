@@ -10,7 +10,30 @@
       font-style: normal;
       font-display: swap;
     }
-    /* Repite para 500, 600 y 700 igual que en maqueta/index.html */
+
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("/fonts/JetBrainsMono-Medium.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("/fonts/JetBrainsMono-SemiBold.woff2") format("woff2");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("/fonts/JetBrainsMono-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
 
     @theme {
       --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -52,6 +75,7 @@
 
     /* Superficie Hero Beige (LanguageWheelHero) */
     .hero-beige-surface {
+      font-family: var(--font-mono);
       background-color: #D8C8B2;
       background-image: radial-gradient(
         ellipse 85% 85% at 50% 50%,
