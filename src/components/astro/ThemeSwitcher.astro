@@ -1,0 +1,108 @@
+---
+import SunIcon from '../../assets/icons/sun.svg';
+import MoonIcon from '../../assets/icons/moon.svg';
+
+interface Props {
+  labels: {
+    themeLight: string;
+    themeDark: string;
+    themePurple: string;
+  };
+}
+
+const { labels } = Astro.props;
+---
+
+<div class="inline-flex items-center gap-1 rounded-md border p-1" style="border-color: var(--border); background-color: var(--surface);" role="group" aria-label="Theme switcher">
+  <button
+    type="button"
+    data-theme-choice="light"
+    aria-pressed="false"
+    class="theme-btn inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium transition-colors"
+  >
+    <span transition:persist="icon-sun" class="inline-flex">
+      <SunIcon class="size-3.5" aria-hidden="true" />
+    </span>
+    <span>{labels.themeLight}</span>
+  </button>
+
+  <button
+    type="button"
+    data-theme-choice="dark"
+    aria-pressed="false"
+    class="theme-btn inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium transition-colors"
+  >
+    <span transition:persist="icon-moon" class="inline-flex">
+      <MoonIcon class="size-3.5" aria-hidden="true" />
+    </span>
+    <span>{labels.themeDark}</span>
+  </button>
+
+  <button
+    type="button"
+    data-theme-choice="purple"
+    aria-pressed="false"
+    class="theme-btn inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium transition-colors"
+  >
+    <span transition:persist="icon-purple" class="inline-block size-3 rounded-full border border-current" style="background-color: #9333ea;" aria-hidden="true"></span>
+    <span>{labels.themePurple}</span>
+  </button>
+</div>
+
+<style>
+  .theme-btn {
+    color: var(--fg-muted);
+  }
+  .theme-btn:hover {
+    color: var(--fg);
+  }
+  .theme-btn[aria-pressed='true'] {
+    background-color: var(--bg);
+    color: var(--fg);
+    box-shadow: 0 0 0 1px var(--border-strong);
+  }
+</style>
+
+<script>
+  type Theme = 'light' | 'dark' | 'purple';
+
+  function getActiveTheme(): Theme {
+    const t = document.documentElement.dataset.theme;
+    if (t === 'light' || t === 'dark' || t === 'purple') return t;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function syncThemeButtons() {
+    const active = getActiveTheme();
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.themeChoice === active));
+    });
+  }
+
+  function setTheme(theme: Theme) {
+    try {
+      localStorage.setItem('portfolio-theme', theme);
+    } catch {
+      // Ignore storage failures in restricted contexts
+    }
+    const root = document.documentElement;
+    root.classList.remove('light', 'dark', 'purple');
+    root.classList.add(theme);
+    root.dataset.theme = theme;
+    syncThemeButtons();
+  }
+
+  if (!(window as unknown as { __themeDelegated?: boolean }).__themeDelegated) {
+    (window as unknown as { __themeDelegated?: boolean }).__themeDelegated = true;
+    document.addEventListener('click', (event) => {
+      const target = (event.target as Element | null)?.closest<HTMLButtonElement>('[data-theme-choice]');
+      const choice = target?.dataset.themeChoice;
+      if (choice === 'light' || choice === 'dark' || choice === 'purple') {
+        setTheme(choice);
+      }
+    });
+    document.addEventListener('astro:after-swap', syncThemeButtons);
+  }
+
+  syncThemeButtons();
+</script>

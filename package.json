@@ -20,7 +20,10 @@
     "astro": "^7.4.14",
     "svelte": "^5.60.2",
     "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3",
     "wrangler": "^4.171.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
   }
 }

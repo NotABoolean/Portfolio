@@ -1,16 +1,54 @@
 ---
+import LanguageWheelHero from '../components/svelte/LanguageWheelHero.svelte';
+import '../styles/global.css';
 ---
 
+<!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>R. Sebastian · Project Builder</title>
+    <meta name="description" content="R. Sebastian — Project Builder. Interactive multilingual Hero." />
+    <script is:inline>
+      (function () {
+        try {
+          var supported = ['en', 'ca', 'es', 'de', 'it'];
+          var stored = localStorage.getItem('portfolio-lang');
+          if (stored && supported.indexOf(stored) !== -1) {
+            document.documentElement.lang = stored;
+            return;
+          }
+          var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+          for (var i = 0; i < langs.length; i++) {
+            var base = String(langs[i] || '').toLowerCase().split('-')[0];
+            if (supported.indexOf(base) !== -1) {
+              document.documentElement.lang = base;
+              return;
+            }
+          }
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body class="hero-beige-surface relative min-h-dvh w-full overflow-x-clip antialiased">
+    <main class="relative flex min-h-dvh w-full items-center justify-center overflow-hidden">
+      <!-- Barcelona map background layer -->
+      <img
+        src="/images/barcelona-map.jpg"
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+        class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35 mix-blend-multiply select-none"
+      />
+
+      <!-- Central radial readability veil -->
+      <div
+        aria-hidden="true"
+        class="hero-beige-veil pointer-events-none absolute inset-0"
+      ></div>
+
+      <LanguageWheelHero client:load authorName="R. Sebastian" authorTitle="Project Builder" />
+    </main>
+  </body>
 </html>
