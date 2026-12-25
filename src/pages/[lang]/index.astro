@@ -1,69 +1,19 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import ThemeSwitcher from '../../components/astro/ThemeSwitcher.astro';
-import TechStack from '../../components/astro/TechStack.astro';
-import { LANGUAGES, useTranslations, type Lang } from '../../i18n/ui';
+import PortfolioApp from '../../components/PortfolioApp.svelte';
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import { DEFAULT_LANG, LANGUAGES, type Lang } from '../../data';
+import { resolveCvUrls } from '../../lib/cv';
 
 export function getStaticPaths() {
-  return LANGUAGES.map((lang) => ({ params: { lang } }));
+  return LANGUAGES.filter((lang) => lang !== DEFAULT_LANG).map((lang) => ({
+    params: { lang },
+  }));
 }
 
 const { lang } = Astro.params as { lang: Lang };
-const t = useTranslations(lang);
-
-const projects = (await getCollection('projects', ({ data }) => data.lang === lang))
-  .sort((a, b) => a.data.order - b.data.order);
+const cvUrls = resolveCvUrls();
 ---
 
-<BaseLayout
-  lang={lang}
-  title="Sebastián (@NotABoolean) — Fullstack Developer"
-  description="Portfolio personal minimalista."
->
-  <a href="#main-content" class="sr-only focus:not-sr-only">{t.skipLink}</a>
-
-  <header class="border-b" style="border-color: var(--border);">
-    <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4 px-6 py-4">
-      <a href={`/${lang}/`} class="font-mono text-sm font-semibold">
-        R. Sebastián <span style="color: var(--accent);">@NotABoolean</span>
-      </a>
-
-      <div class="flex flex-wrap items-center gap-3">
-        <nav aria-label="Language switcher" class="inline-flex items-center gap-1 rounded-md border p-1" style="border-color: var(--border); background-color: var(--surface);">
-          {LANGUAGES.map((l) => (
-            <a
-              href={`/${l}/`}
-              lang={l}
-              aria-current={l === lang ? 'page' : undefined}
-              class="rounded px-2 py-1 font-mono text-xs uppercase transition-colors"
-              style={l === lang ? 'background-color: var(--bg); color: var(--fg); box-shadow: 0 0 0 1px var(--border-strong);' : 'color: var(--fg-muted);'}
-            >
-              {l}
-            </a>
-          ))}
-        </nav>
-
-        <ThemeSwitcher labels={t} />
-      </div>
-    </div>
-  </header>
-
-  <main id="main-content" tabindex="-1" class="mx-auto max-w-4xl space-y-12 px-6 py-12">
-    <section aria-label="Stack">
-      <TechStack />
-    </section>
-
-    <section aria-labelledby="projects-heading">
-      <h1 id="projects-heading" class="text-3xl font-bold">{t.navProjects}</h1>
-      <ul class="mt-8 space-y-6">
-        {projects.map((p) => (
-          <li class="border p-4" style="border-color: var(--border);">
-            <h2 class="text-xl font-semibold">{p.data.title}</h2>
-            <p class="mt-2" style="color: var(--fg-muted);">{p.data.problem}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-  </main>
-</BaseLayout>
+<PortfolioLayout lang={lang}>
+  <PortfolioApp client:load initialLang={lang} autoDetectOnRoot={false} cvUrls={cvUrls} />
+</PortfolioLayout>

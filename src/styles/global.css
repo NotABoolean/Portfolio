@@ -1,119 +1,108 @@
-@import "tailwindcss";
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
-    @custom-variant dark (&:where(.dark, .dark *));
-    @custom-variant purple (&:where(.purple, .purple *));
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
 
-    @font-face {
-      font-family: "JetBrains Mono";
-      src: url("/fonts/JetBrainsMono-Regular.woff2") format("woff2");
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
 
-    @font-face {
-      font-family: "JetBrains Mono";
-      src: url("/fonts/JetBrainsMono-Medium.woff2") format("woff2");
-      font-weight: 500;
-      font-style: normal;
-      font-display: swap;
-    }
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
-    @font-face {
-      font-family: "JetBrains Mono";
-      src: url("/fonts/JetBrainsMono-SemiBold.woff2") format("woff2");
-      font-weight: 600;
-      font-style: normal;
-      font-display: swap;
-    }
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
 
-    @font-face {
-      font-family: "JetBrains Mono";
-      src: url("/fonts/JetBrainsMono-Bold.woff2") format("woff2");
-      font-weight: 700;
-      font-style: normal;
-      font-display: swap;
-    }
+body {
+  margin: 0;
+  background: #FFFFFF;
+}
 
-    @theme {
-      --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-    }
+[hidden] {
+  display: none !important;
+}
 
-    :root {
-      color-scheme: light dark;
-      --bg: #FAFAFA;
-      --surface: #F1F2F4;
-      --fg: #111315;
-      --fg-muted: #3B4046;
-      --accent: #0B4A8C;
-      --border: #D5D9DF;
-      --border-strong: #687078;
-    }
+a {
+  color: inherit;
+  text-underline-offset: 5px;
+}
 
-    :root.dark {
-      color-scheme: dark;
-      --bg: #0E1116;
-      --surface: #161B22;
-      --fg: #F3F4F6;
-      --fg-muted: #B8C1CC;
-      --accent: #79C0FF;
-      --border: #262C36;
-      --border-strong: #768390;
-    }
+a:hover {
+  text-decoration-thickness: 3px;
+}
 
-    :root.purple {
-      color-scheme: dark;
-      --bg: #130D1E;
-      --surface: #1D152C;
-      --fg: #F5F0FF;
-      --fg-muted: #CFC2E8;
-      --accent: #D4B3FF;
-      --border: #32244A;
-      --border-strong: #8E77B8;
-    }
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
 
-    /* Superficie Hero Beige (LanguageWheelHero) */
-    .hero-beige-surface {
-      font-family: var(--font-mono);
-      background-color: #D8C8B2;
-      background-image: radial-gradient(
-        ellipse 85% 85% at 50% 50%,
-        rgba(242, 234, 221, 0.85) 0%,
-        rgba(226, 212, 192, 0.45) 55%,
-        rgba(210, 192, 168, 0) 100%
-      );
-      color: #1A1714;
-    }
+.fila:focus-visible,
+.nd:focus-visible {
+  outline-offset: -5px;
+}
 
-    .hero-beige-veil {
-      background-image: radial-gradient(
-        ellipse 72% 72% at 50% 50%,
-        rgba(242, 234, 221, 0.88) 0%,
-        rgba(234, 222, 204, 0.55) 45%,
-        rgba(216, 200, 178, 0) 100%
-      );
-    }
+.fila:hover b {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
+.nd:hover path,
+.nd:focus-visible path {
+  stroke: currentColor;
+}
 
-    /* Protección Zen Browser + Baseline Scroll */
-    html, body {
-      background-color: var(--bg);
-      color: var(--fg);
-    }
+::view-transition-old(root) {
+  animation: none;
+}
 
-    html {
-      scrollbar-gutter: stable;
-      scrollbar-width: thin;
-      scrollbar-color: var(--border-strong) var(--bg);
-    }
+::view-transition-new(root) {
+  animation: brochazo 0.8s cubic-bezier(0.65, 0, 0.25, 1);
+}
 
-    h1, h2, h3 { text-wrap: balance; }
-    p { max-width: 65ch; text-wrap: pretty; line-height: 1.65; }
+@keyframes brochazo {
+  from {
+    clip-path: polygon(0 0, 0 0, -60% 100%, -60% 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 165% 0, 105% 100%, -60% 100%);
+  }
+}
+
+@media (max-width: 700px) {
+  .nv {
+    margin-right: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

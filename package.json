@@ -1,25 +1,22 @@
 {
-  "name": "tmp-astro",
+  "name": "rsebastian-dev",
   "type": "module",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "engines": {
     "node": ">=22.23.4"
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro",
-    "generate-types": "wrangler types"
+    "build": "astro check && astro build",
+    "preview": "wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.10",
     "@astrojs/sitemap": "^3.7.7",
     "@astrojs/svelte": "^9.1.6",
-    "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",
     "svelte": "^5.60.2",
-    "tailwindcss": "^4.3.5",
     "wrangler": "^4.171.0"
   },
   "devDependencies": {

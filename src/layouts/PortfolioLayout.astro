@@ -1,0 +1,125 @@
+---
+import {
+  DATOS_OBRAS,
+  LANGUAGES,
+  OG_LOCALES,
+  SITE,
+  TEXTOS,
+  getLocalePath,
+  getPageDescription,
+  getPageTitle,
+  type Lang,
+} from '../data';
+import '../styles/global.css';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = TEXTOS[lang];
+const title = getPageTitle(lang);
+const description = getPageDescription(lang);
+const canonicalUrl = `${SITE.url}${getLocalePath(lang)}`;
+const ogImage = `${SITE.url}/og.png`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfilePage',
+      '@id': `${canonicalUrl}#profile`,
+      url: canonicalUrl,
+      name: title,
+      description,
+      inLanguage: lang,
+      mainEntity: { '@id': `${SITE.url}/#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${SITE.url}/#person`,
+      name: SITE.name,
+      alternateName: [...SITE.alternateNames],
+      jobTitle: SITE.jobTitle,
+      url: `${SITE.url}/`,
+      email: `mailto:${SITE.email}`,
+      homeLocation: {
+        '@type': 'Place',
+        name: SITE.location,
+      },
+      sameAs: [SITE.github, SITE.linkedin],
+      knowsLanguage: LANGUAGES.map((code) => ({
+        '@type': 'Language',
+        name: TEXTOS[code].nombre,
+        alternateName: code,
+        description: TEXTOS[code].nivel,
+      })),
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${canonicalUrl}#obras`,
+      name: t.h2,
+      inLanguage: lang,
+      itemListElement: [
+        ...t.o.map((obra, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: obra[0],
+          description: obra[1],
+          ...(DATOS_OBRAS[index]?.href ? { url: DATOS_OBRAS[index].href } : {}),
+        })),
+        {
+          '@type': 'ListItem',
+          position: t.o.length + 1,
+          name: t.abrir,
+          url: SITE.workshopUrl,
+        },
+      ],
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <link rel="canonical" href={canonicalUrl} />
+    {LANGUAGES.map((l) => (
+      <link rel="alternate" hreflang={l} href={`${SITE.url}${getLocalePath(l)}`} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={`${SITE.url}/`} />
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preload" href="/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/JetBrainsMono-ExtraBold.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.signaturePlain} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.dibujo} />
+    <meta property="og:locale" content={OG_LOCALES[lang]} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={t.dibujo} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

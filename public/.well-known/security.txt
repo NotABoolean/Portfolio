@@ -1,0 +1,4 @@
+Contact: mailto:risetode3@gmail.com
+Canonical: https://rsebastian.dev/.well-known/security.txt
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: es, ca, en, it, de

@@ -1,36 +1,31 @@
 import { defineConfig } from 'astro/config';
 import svelte from '@astrojs/svelte';
-import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
-import cloudflare from '@astrojs/cloudflare';
 
 export default defineConfig({
   site: 'https://rsebastian.dev',
   output: 'static',
-  adapter: cloudflare(),
   integrations: [
     svelte(),
     sitemap({
       i18n: {
-        defaultLocale: 'en',
+        defaultLocale: 'es',
         locales: {
-          ca: 'ca-ES',
           es: 'es-ES',
+          ca: 'ca-ES',
           en: 'en-US',
           it: 'it-IT',
           de: 'de-DE',
         },
       },
+      filter: (page) => !page.includes('/404'),
     }),
   ],
   i18n: {
-    locales: ['ca', 'es', 'en', 'it', 'de'],
-    defaultLocale: 'en',
+    locales: ['es', 'ca', 'en', 'it', 'de'],
+    defaultLocale: 'es',
     routing: {
-      prefixDefaultLocale: true,
+      prefixDefaultLocale: false,
     },
-  },
-  vite: {
-    plugins: [tailwindcss()],
   },
 });
